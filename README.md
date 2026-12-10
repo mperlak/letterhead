@@ -103,7 +103,7 @@ every time, whichever agent wrote them. That is what letterhead does.
 
 ## What it makes
 
-Fourteen templates, one per thing a client actually receives:
+Sixteen templates, one per thing a client actually receives:
 
 | Template | Use it for |
 |---|---|
@@ -122,17 +122,22 @@ Fourteen templates, one per thing a client actually receives:
 | `postmortem` | what went wrong and what changes now |
 | `change-walkthrough` | a change explained to a non-author |
 | `presentation` | a project shown picture by picture: rooms, variants, the products used |
+| `brochure` | a product shown to customers: a cover picture with key specs, labeled parts, figures, a comparison, questions |
 
 Nine styles, chosen by who reads the document: `boardroom`, `engineering`,
 `corporate`, `startup`, `consulting`, `public-sector`, `workshop`,
-`atelier` (a small business writing to private customers) and `gazette`.
+`atelier` (a small business writing to private customers) and `magazine`
+(marketing material customers read by choice).
 A style is a complete look: layout, type and color. A taught brand replaces
 its colors, fonts and logo and keeps its layout. The `report` template brings
 a layout of its own (a contents rail, a margin for notes, a closing decision
 panel) and takes the colors and fonts from the brand or the style. So does
 `content-kit` (copy blocks with counters and copy buttons, one schedule, the
 decisions that gate publishing) and `agreement` (numbered clauses, signature
-blocks, annexes on new pages, page numbers in print).
+blocks, annexes on new pages, page numbers in print) and `brochure` (a
+cover picture with key specs, an anatomy drawing with labeled parts, a
+wall of figures, a comparison, a customer story, questions, optional
+language and unit toggles).
 
 One document for each of the twelve templates, for four fictional companies, each made by the
 skill from short notes and left unedited:
@@ -150,10 +155,10 @@ skill from short notes and left unedited:
     <td align="center" width="33%">
       <a href="https://mperlak.github.io/letterhead/documents/report--halde.html"><picture>
         <source media="(prefers-color-scheme: dark)" srcset="examples/screenshots/report--halde-dark.webp">
-        <img src="examples/screenshots/report--halde-light.webp" alt="Site survey report, Studio Halde · findings and a € range · gazette" width="100%">
+        <img src="examples/screenshots/report--halde-light.webp" alt="Site survey report, Studio Halde · findings and a € range · atelier" width="100%">
       </picture></a><br>
       <b>Site survey report</b><br>
-      <sub>Studio Halde · findings and a € range · gazette</sub>
+      <sub>Studio Halde · findings and a € range · atelier</sub>
     </td>
     <td align="center" width="33%">
       <a href="https://mperlak.github.io/letterhead/documents/status-update--arkona.html"><picture>

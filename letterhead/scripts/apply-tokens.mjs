@@ -51,6 +51,8 @@
 // A profile with no recorded base style (an older or hand-made one) has its
 // tokens.css inserted whole, as before, and gets no style.css; pass --style
 // to give it one.
+// A profile whose recorded base style this skill does not ship (a removed
+// style) is refused, with the styles it does ship named.
 //
 // Exit codes:
 //   0 — head written
@@ -125,9 +127,9 @@ const html = read(docPath);
 
 const styleDir = (slug) => join(STYLES, slug);
 const knownStyle = (slug) => !!slug && /^[a-z0-9-]+$/.test(slug) && existsSync(join(styleDir(slug), 'tokens.css'));
+const allStyles = () => readdirSync(STYLES).filter((s) => knownStyle(s)).sort().join(', ');
 if (styleArg && !knownStyle(styleArg)) {
-  const all = readdirSync(STYLES).filter((s) => knownStyle(s)).sort();
-  fail(`unknown style "${styleArg}"; pick one of: ${all.join(', ')}`);
+  fail(`unknown style "${styleArg}"; pick one of: ${allStyles()}`);
 }
 
 // A style's own tokens.css, or a brand profile's?
@@ -156,8 +158,7 @@ if (isStyleFile) {
   const lead = /^\s*\/\*[\s\S]*?\*\//.exec(sourceCss)?.[0] || '';
   baseSlug = meta?.style || /on the "([^"]+)" base style/.exec(lead)?.[1] || null;
   if (baseSlug && !knownStyle(baseSlug)) {
-    console.error(`warning: the profile's base style "${baseSlug}" is not one of this skill's styles; its tokens go in whole`);
-    baseSlug = null;
+    fail(`the profile's base style "${baseSlug}" is not one of this skill's styles; set "style" in ${join(sourceDir, 'profile.meta.json')} to one of: ${allStyles()}`);
   }
   styleSlug = styleArg || baseSlug;
 }

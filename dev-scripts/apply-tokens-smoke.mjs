@@ -187,7 +187,7 @@ console.log('template layout (apply-template.mjs report): replaces style.css, su
   check('the style.css block is gone, the template block is in', count(/data-letterhead-style\b/g) === 0 && count(/<style data-letterhead-template="report">/g) === 1);
   check('the script goes last in <body>', count(/<script data-letterhead-template="report">/g) === 1 && /<script data-letterhead-template="report">[\s\S]*<\/script>\s*<\/body>/.test(readFileSync(doc, 'utf8')));
   node('apply-template.mjs', 'report', doc);
-  const t2 = node('apply-tokens.mjs', join(STYLES, 'gazette', 'tokens.css'), doc);
+  const t2 = node('apply-tokens.mjs', join(STYLES, 'magazine', 'tokens.css'), doc);
   check('re-runs keep one of each block and no style.css', t2.status === 0 && count(/data-letterhead-template="report"/g) === 2 && count(/data-letterhead-style\b/g) === 0, t2.stdout);
   check('the tokens carry a light print block', /@media print \{\s*:root, :root\[data-theme\], \[data-theme="dark"\]/.test(readFileSync(doc, 'utf8')));
   check('a template without a layout is refused', node('apply-template.mjs', 'spec', doc).status === 1);

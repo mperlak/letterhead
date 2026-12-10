@@ -24,7 +24,7 @@
 //   1 — unreadable/malformed input (missing file, missing required key)
 //   2 — generated, but check-document found errors
 
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -667,6 +667,10 @@ function buildModel(profile, warn) {
 
   const slug = meta.slug || meta.brand || meta.client || String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-');
   const style = meta.style || 'brand';
+  if (meta.style && !existsSync(join(__dirname, '..', 'styles', String(meta.style), 'tokens.css'))) {
+    const known = readdirSync(join(__dirname, '..', 'styles')).filter((s) => existsSync(join(__dirname, '..', 'styles', s, 'tokens.css'))).sort();
+    throw new FatalError(`the profile's base style "${meta.style}" is not one of this skill's styles; set "style" in profile.meta.json to one of: ${known.join(', ')}`);
+  }
 
   let lang = meta.lang === 'pl' || meta.lang === 'en' ? meta.lang : null;
   if (!lang) {

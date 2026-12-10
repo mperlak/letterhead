@@ -2,8 +2,8 @@
 
 Apply the shared rules in SKILL.md first. This file says how to mark up a
 document so that `styles/<slug>/style.css` can lay it out. Every style
-renders the same markup in its own way: the gazette turns the head into a
-masthead, consulting hangs numbers on the sections, engineering sets the
+renders the same markup in its own way: the magazine turns the head into a
+cover plate, consulting hangs numbers on the sections, engineering sets the
 metadata as a mono rail. Mark the content up once and the style does the
 composition; the document's own `<style>` only adds what this document
 needs on top.
@@ -27,7 +27,7 @@ on the same element wins without `!important`.
 | `<section>` + `<h2 id>` | A section. Every `h2` opens its own `section`; `h3` stays inside it. | All content after the head. |
 | `<p class="figure"><strong>78%</strong> rest of the sentence</p>` | The key figure, in the sentence that needs it. | At most one per section, only for a number the source states. |
 | `<p class="verdict">` | One judgment sentence standing apart from its prose. | A recommendation or conclusion per section, not more. |
-| `<p class="dropcap">` | A paragraph that opens with a drop cap, in the styles that draw one (gazette); the others set it as a plain paragraph. | Once, on the opening paragraph of the first section, and only when that paragraph starts with a letter. A paragraph starting with a digit or a quotation mark gets no class: CSS cannot see what the first character is, and a three-line "2" reads as a misprint. |
+| `<p class="dropcap">` | A paragraph that opens with a drop cap, in the styles that draw one (magazine); the others set it as a plain paragraph. | Once, on the opening paragraph of the first section, and only when that paragraph starts with a letter. A paragraph starting with a digit or a quotation mark gets no class: CSS cannot see what the first character is, and a three-line "2" reads as a misprint. |
 | `<div class="callout">`, `.callout.warn` | Something the reader must act on or must not miss; `warn` for risk. Starts with `<p class="label">`. | Required actions, blockers, decisions made on the reader's behalf. |
 | `<dl class="status">` | A status ledger: `<div><dt>Load test</dt><dd><span class="state ok">passed</span></dd></div>`. | Status updates, checklists, audits: the state of things in one strip. |
 | `<span class="state ok\|warn\|blocked\|neutral">` | A state word, colored from `--status-ok`, `-warn`, `-blocked`, `-neutral`. | In a table cell, the status ledger or a `ul.states`. Always a word ("passed", "blocked", "held"): the word carries the state, the color only repeats it, so a reader who cannot tell red from green, or prints in grey, loses nothing. A chip does not wrap, so a source or date ("verified · audit.md, 16 Oct") goes beside it as plain text, not inside it: a long chip pushes the phone page sideways. |

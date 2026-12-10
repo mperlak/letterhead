@@ -1,0 +1,206 @@
+/* templates/brochure/brochure.css: the brochure layout. A product cover (a
+ * top bar with the brand and the optional reader toggles, a title sentence,
+ * a lede, labeled metadata, one large product picture and a strip of key
+ * specs), then sections: the story the product started from, an anatomy
+ * drawing with numbered callouts and its parts list, a wall of figures, a
+ * comparison table, a customer story, questions and answers, and a dark
+ * closing panel with the contact. Every second section sits on a
+ * full-width band, starting with the first. Colors and fonts come from
+ * tokens only: --primary is a fill, text in the signal color reads
+ * --primary-ink, else --tint-ink, which clears 4.5:1 on the paper and on the
+ * band. brochure.js only shows the optional toggles and flips attributes on
+ * <html>. apply-template.mjs puts this file into the document in place of
+ * the style's style.css. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-sans);
+  font-size: var(--text-base); line-height: var(--leading-normal, 1.6); -webkit-font-smoothing: antialiased; }
+:where(.brochure) { --hot-ink: var(--primary-ink, var(--tint-ink)); --gutter: clamp(1.1rem, 4vw, 3rem);
+  display: block; max-width: 78rem; margin: 0 auto; padding: 0 var(--gutter) 3rem; overflow-wrap: break-word; counter-reset: bro-sec; }
+:where(.brochure) [hidden] { display: none !important; }
+:where(.brochure) :focus-visible { outline: 2px solid var(--foreground); outline-offset: 3px; }
+:where(.brochure) a { color: inherit; text-decoration-color: var(--primary); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+:where(.brochure) :is(p, li, dd, td) a { overflow-wrap: anywhere; }
+:where(.brochure) p { margin: 0 0 0.9rem; text-wrap: pretty; }
+:where(.brochure) img { max-width: 100%; height: auto; }
+:where(.brochure) :is(.kicker, .label, dt, th) { font-family: var(--font-label, var(--font-sans)); }
+:where(.brochure) :is(.kicker, .label) { margin: 0; font-size: var(--text-xs); font-weight: 600; letter-spacing: var(--tracking-label, 0.18em);
+  text-transform: uppercase; }
+
+/* ---- Optional reader toggles (template.md, Toggles): one language and
+   one unit system shown at a time. Without the script the document reads
+   whole in its first language and in metric units. ---- */
+html:not([data-lang="2"]) :where(.brochure) .l2, html[data-lang="2"] :where(.brochure) .l1,
+html:not([data-units="imperial"]) :where(.brochure) .u-i, html[data-units="imperial"] :where(.brochure) .u-m { display: none !important; }
+:where(.brochure) .toggles { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+:where(.brochure) .toggles [role="group"] { display: inline-flex; border: 1px solid var(--foreground); border-radius: var(--radius-sm, 2px); }
+:where(.brochure) .toggles button { appearance: none; margin: 0; border: 0; border-radius: 0; background: transparent; color: var(--foreground);
+  font: 600 var(--text-xs)/1 var(--font-label, var(--font-sans)); letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0.45rem 0.6rem; cursor: pointer; }
+:where(.brochure) .toggles button + button { border-left: 1px solid var(--foreground); }
+:where(.brochure) .toggles button[aria-pressed="true"] { background: var(--foreground); color: var(--background); }
+
+/* ---- The cover ---- */
+:where(.brochure) .doc-head { padding-top: 0.5rem; }
+:where(.brochure) .topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.5rem; padding: 0.7rem 0;
+  border-bottom: 1px solid var(--foreground); }
+/* The logo's size; apply-template.mjs adds how to draw it from the tokens */
+:where(.brochure) .topbar .brand-mark { display: block; height: 28px; width: calc(28px * var(--brand-logo-ratio, 4));
+  print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+:where(.brochure) .wordmark { margin: 0; font-family: var(--font-display); font-weight: var(--font-heading-weight, 800); font-size: 1.4rem;
+  line-height: 1; letter-spacing: -0.03em; }
+:where(.brochure) .topbar .kicker { margin-left: auto; color: var(--muted-foreground); }
+:where(.brochure) .cover-text { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.25rem 3rem; align-items: end;
+  padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(1.25rem, 2.5vw, 1.75rem); }
+:where(.brochure) h1 { font-family: var(--font-display); font-weight: var(--font-heading-weight, 800); font-size: clamp(2.5rem, 6vw, 4.75rem);
+  line-height: 1; letter-spacing: -0.04em; margin: 0; text-wrap: balance; }
+:where(.brochure) .lede { font-size: clamp(var(--text-base), 1.8vw, var(--text-lg)); line-height: 1.5; color: var(--muted-foreground); max-width: 36rem; margin: 0; }
+:where(.brochure) .doc-head .meta { display: flex; flex-wrap: wrap; gap: 0.3rem 1.75rem; margin: 0 0 1.25rem; font-size: var(--text-sm); }
+:where(.brochure) .meta > div { display: flex; flex-wrap: wrap; gap: 0 0.5rem; align-items: baseline; }
+:where(.brochure) .meta dt { font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-foreground); }
+:where(.brochure) .meta dd { margin: 0; font-weight: 600; }
+:where(.brochure) .hero { margin: 0; }
+:where(.brochure) .hero > :is(img, svg) { display: block; width: 100%; height: auto; border-radius: var(--radius-md, 4px); background: var(--tint); }
+:where(.brochure) .hero > figcaption { margin-top: 0.6rem; font-size: var(--text-xs); color: var(--muted-foreground); }
+/* The spec strip: three or four key specs under the picture, on hairlines */
+:where(.brochure) .specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0 1.5rem; margin: 1.5rem 0 0; }
+:where(.brochure) .specs > div { border-top: 1px solid var(--foreground); padding-top: 0.7rem; min-width: 0; }
+:where(.brochure) .specs dt { font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-foreground); }
+:where(.brochure) .specs dd { margin: 0.3rem 0 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  line-height: 1.1; letter-spacing: -0.025em; }
+
+/* ---- Sections ---- */
+:where(.brochure) section { padding: clamp(3rem, 7vw, 5.5rem) 0; }
+:where(.brochure) section:has(> .kicker:first-child) { counter-increment: bro-sec; }
+:where(.brochure) section:nth-of-type(odd) { background: var(--tint); box-shadow: 0 0 0 100vmax var(--tint); clip-path: inset(0 -100vmax);
+  print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+:where(.brochure) section:first-of-type { margin-top: clamp(2.5rem, 5vw, 4rem); }
+:where(.brochure) section > .kicker:first-child { display: flex; gap: 1.1em; padding-top: 0.8rem; margin-bottom: 1.25rem; border-top: 1px solid var(--foreground); }
+:where(.brochure) section > .kicker:first-child::before { content: counter(bro-sec, decimal-leading-zero); }
+/* Headlines are sentences in sentence case: large and heavy, never one word */
+:where(.brochure) h2 { font-family: var(--font-display); font-weight: var(--font-heading-weight, 800); font-size: clamp(2rem, 4.4vw, 3.25rem);
+  line-height: 1.05; letter-spacing: -0.035em; margin: 0; max-width: 22ch; text-wrap: balance; }
+:where(.brochure) section > .lede { margin: 1rem 0 0; }
+:where(.brochure) h3 { font-family: var(--font-display); font-weight: 700; font-size: var(--text-lg); line-height: 1.2; letter-spacing: -0.015em;
+  margin: 0 0 0.35rem; }
+:where(.brochure) section > p:not([class]) { max-width: var(--measure, 40rem); }
+:where(.brochure) .story { columns: 2 20rem; column-gap: 2.5rem; margin-top: 1.75rem; max-width: 56rem; }
+:where(.brochure) .story > p { break-inside: avoid; }
+:where(.brochure) .story > p:first-child { font-size: var(--text-lg); line-height: 1.5; }
+
+/* Drawn pictures (inline SVG) paint with the tokens, so they follow the
+   brand and the theme. Shapes take one of these classes. */
+:where(.brochure) svg.art { display: block; }
+:where(.brochure) .art .paper { fill: var(--background); }
+:where(.brochure) .art .sand { fill: var(--tint); }
+:where(.brochure) .art .shade { fill: var(--border); }
+:where(.brochure) .art .mid { fill: var(--muted-foreground); }
+:where(.brochure) .art .ink { fill: var(--foreground); }
+:where(.brochure) .art .hot { fill: var(--primary); }
+:where(.brochure) .art .line { fill: none; stroke: var(--foreground); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+  vector-effect: non-scaling-stroke; }
+:where(.brochure) .art .line.thin { stroke-width: 1.25; }
+:where(.brochure) .art .line.hot { fill: none; stroke: var(--primary); stroke-width: 3.5; }
+/* On a band the sand would melt into the band: it turns to paper there */
+:where(.brochure) section:nth-of-type(odd) .art .sand { fill: var(--background); }
+
+/* Anatomy: one large drawing, numbered callouts on leader lines, the parts
+   below in the same order. Callout words hide on a phone; the numbers and
+   the list carry them there. */
+:where(.brochure) .anatomy { margin: clamp(2rem, 4vw, 3rem) 0 0; }
+:where(.brochure) .anatomy > :is(svg, img) { display: block; width: 100%; height: auto; }
+:where(.brochure) .art .callout { fill: var(--foreground); font-family: var(--font-label, var(--font-sans)); font-size: 21px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; }
+:where(.brochure) .art .marker { fill: var(--foreground); }
+:where(.brochure) .art .marker-no { fill: var(--background); font-family: var(--font-display); font-size: 21px; font-weight: 800; }
+:where(.brochure) .parts { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.5rem 2rem; counter-reset: bro-part; }
+:where(.brochure) .parts > li { counter-increment: bro-part; display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0 0.75rem;
+  border-top: 1px solid var(--foreground); padding-top: 0.75rem; }
+:where(.brochure) .parts > li::before { content: counter(bro-part); display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%;
+  background: var(--foreground); color: var(--background); font-family: var(--font-display); font-weight: 800; font-size: var(--text-sm); }
+:where(.brochure) .parts > li > * { grid-column: 2; }
+:where(.brochure) .parts p { margin: 0; color: var(--muted-foreground); line-height: 1.5; }
+
+/* Numbers wall: big figures with captions; .hot on one or two */
+:where(.brochure) .numbers { list-style: none; padding: 0; margin: clamp(2rem, 4vw, 3rem) 0 0; display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2rem; }
+:where(.brochure) .numbers > li { border-top: 1px solid var(--foreground); padding: 1rem 0 2rem; min-width: 0; }
+:where(.brochure) .numbers strong { display: block; font-family: var(--font-display); font-weight: var(--font-heading-weight, 800);
+  font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 0.95; letter-spacing: -0.05em; }
+:where(.brochure) .numbers > li.hot strong { color: var(--hot-ink); }
+:where(.brochure) .numbers span { display: block; margin-top: 0.6rem; max-width: 22rem; color: var(--muted-foreground); line-height: 1.45; }
+
+/* Comparison: this product against a typical alternative */
+:where(.brochure) .table-wrap { overflow-x: auto; margin: 2rem 0 0; }
+:where(.brochure) table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+:where(.brochure) th, :where(.brochure) td { text-align: left; vertical-align: top; padding: 0.8rem 1.25rem 0.8rem 0; border-bottom: 1px solid var(--border); }
+:where(.brochure) thead th { font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-foreground);
+  border-bottom: 1px solid var(--foreground); }
+:where(.brochure) tbody th { font-family: var(--font-sans); font-weight: 600; width: 24%; }
+:where(.brochure) td.ours { font-weight: 700; }
+:where(.brochure) thead th.ours { color: var(--foreground); box-shadow: inset 0 -3px 0 var(--foreground); }
+:where(.brochure) .note { margin: 0.9rem 0 0; font-size: var(--text-xs); color: var(--muted-foreground); max-width: 46rem; }
+:where(.brochure) .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Customer story: picture, the longer quote, who said it */
+:where(.brochure) .customer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center;
+  margin: clamp(2rem, 4vw, 3rem) 0 0; }
+:where(.brochure) .customer > figure { margin: 0; }
+:where(.brochure) .customer > figure > :is(img, svg) { display: block; width: 100%; height: auto; border-radius: var(--radius-md, 4px); }
+:where(.brochure) .customer blockquote { margin: 0; }
+:where(.brochure) .customer blockquote p { font-size: var(--text-lg); line-height: 1.55; }
+:where(.brochure) .from { margin: 1.25rem 0 0; padding-top: 0.7rem; border-top: 1px solid var(--foreground); font-size: var(--text-sm); color: var(--muted-foreground); }
+:where(.brochure) .from strong { display: block; font-family: var(--font-display); font-size: var(--text-base); color: var(--foreground); }
+
+/* Questions and answers, always open: a comment can land on any answer */
+:where(.brochure) .faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.5rem; margin: clamp(2rem, 4vw, 3rem) 0 0; }
+:where(.brochure) .faq > div { border-top: 1px solid var(--foreground); padding: 0.9rem 0 1.5rem; min-width: 0; }
+:where(.brochure) .faq p { margin: 0; color: var(--muted-foreground); }
+
+/* The next step: a full-width dark panel that stays dark in the dark theme */
+:where(.brochure) section.ask { background: var(--surface-inverse); color: var(--surface-inverse-foreground);
+  box-shadow: 0 0 0 100vmax var(--surface-inverse); clip-path: inset(0 -100vmax); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+:where(.brochure) .ask > .kicker:first-child { border-top-color: var(--surface-inverse-foreground); }
+:where(.brochure) .ask .lede { color: var(--surface-inverse-foreground); }
+:where(.brochure) .ask a { color: var(--surface-inverse-foreground); }
+:where(.brochure) .contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0 2rem; margin: 2rem 0 0; }
+:where(.brochure) .contact > div { border-top: 1px solid var(--surface-inverse-foreground); padding: 0.7rem 0 1rem; min-width: 0; }
+:where(.brochure) .contact dt { font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+:where(.brochure) .contact dd { margin: 0.3rem 0 0; font-family: var(--font-display); font-weight: 700; font-size: var(--text-lg); line-height: 1.25; }
+
+/* The price, when a brochure shows one */
+:where(.brochure) .price { margin: 2rem 0 0; max-width: 34rem; border-top: 1px solid var(--foreground); padding-top: 0.8rem; }
+:where(.brochure) .price dl { margin: 0.5rem 0; }
+:where(.brochure) .price dl > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.45rem 0; border-bottom: 1px solid var(--border); }
+:where(.brochure) .price dd { margin: 0; font-variant-numeric: tabular-nums; }
+:where(.brochure) .price .total { font-family: var(--font-display); font-weight: 800; font-size: var(--text-xl); border-bottom: 0; }
+
+:where(.brochure) .doc-close { padding: 1.25rem 0 0; font-size: var(--text-sm); color: var(--muted-foreground); }
+:where(.brochure) .doc-close p { margin: 0 0 0.3rem; }
+
+@media (max-width: 900px) {
+  :where(.brochure) .cover-text { grid-template-columns: minmax(0, 1fr); }
+  :where(.brochure) .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :where(.brochure) .customer { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  :where(.brochure) h1 { font-size: 2.5rem; }
+  :where(.brochure) h2 { font-size: 1.9rem; }
+  :where(.brochure) .specs { grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+  :where(.brochure) .specs > div { padding-bottom: 0.9rem; }
+  :where(.brochure) .art .callout { display: none; }
+  :where(.brochure) .art .marker { transform-box: fill-box; transform-origin: center; transform: scale(1.7); }
+  :where(.brochure) .art .marker-no { font-size: 34px; }
+  :where(.brochure) .numbers { gap: 0 1rem; }
+  :where(.brochure) .numbers strong { font-size: 2.5rem; }
+  :where(.brochure) .faq { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  :where(.brochure) { max-width: none; padding: 0; }
+  :where(.brochure) .toggles { display: none !important; }
+  :where(.brochure) :is(.hero, .anatomy, .customer, .numbers > li, .parts > li, .faq > div, tr) { break-inside: avoid; }
+  :where(.brochure) section { padding: 2rem 0; }
+}

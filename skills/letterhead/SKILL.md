@@ -27,8 +27,8 @@ boss, a team. Each document is composed from a template contract in
 conventions so feedback tools can anchor comments that survive new versions.
 One template, `presentation` (a project shown picture by picture, room by
 room), is assembled by scripts instead of written by hand; its
-`template.md` carries the procedure. Three others, `report`, `content-kit`
-and `agreement`, bring their own layout through a small script
+`template.md` carries the procedure. Four others, `report`, `content-kit`,
+`agreement` and `brochure`, bring their own layout through a small script
 (`scripts/apply-template.mjs`) in place of the style's layout; the brand and
 the style still give them colors and fonts.
 

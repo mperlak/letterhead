@@ -39,7 +39,12 @@ body { margin: 0; background: var(--background); color: var(--foreground); font-
    a box label. One small uppercase register for all three. */
 :where(.report) :is(.kicker, .label) { font-size: var(--text-xs); letter-spacing: .08em; text-transform: uppercase;
   color: var(--muted-foreground); font-weight: 600; margin: 0 0 14px; }
-:where(.report) section > .kicker:first-child { color: var(--tint-ink); margin-bottom: 10px; }
+:where(.report) section > .kicker:first-child { color: var(--report-kicker-color, var(--tint-ink)); margin-bottom: 10px;
+  border-top: var(--report-kicker-rule, 0 none); padding-top: var(--report-kicker-pad, 0); }
+/* Style hooks: a style may rule the section kickers and weigh the
+   headings through tokens (styles/magazine/tokens.css sets them). Without
+   those tokens the report looks exactly as it does without them. The
+   kickers carry their own number ("Finding 2"), so no style adds one. */
 
 /* ---- the page: a contents rail on wide screens, one column below ---- */
 @media (min-width: 1100px) {
@@ -54,7 +59,7 @@ body { margin: 0; background: var(--background); color: var(--foreground); font-
    theme's logo color, or the artwork on its plate), read from the tokens */
 :where(.report) .doc-head .brand-mark { display: block; height: 26px; width: calc(26px * var(--brand-logo-ratio, 4)); margin: -18px 0 64px;
   print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-:where(.report) h1 { font-family: var(--font-display); font-weight: var(--font-heading-weight, 600);
+:where(.report) h1 { font-family: var(--font-display); font-weight: var(--report-heading-weight, var(--font-heading-weight, 600));
   font-size: clamp(2.1rem, 5.4vw, 3.6rem); line-height: 1.04; letter-spacing: -.03em; margin: 0 0 20px; max-width: 16ch; text-wrap: balance; }
 :where(.report) .doc-head .lede { font-size: var(--text-lg); line-height: 1.5; color: var(--muted-foreground); max-width: 40rem; margin: 0 0 24px; }
 :where(.report) .doc-head .lede strong { color: var(--foreground); font-weight: 600; }
@@ -108,8 +113,8 @@ body { margin: 0; background: var(--background); color: var(--foreground); font-
 :where(.report) .pull { display: block; font-family: var(--font-display); font-size: var(--text-2xl); line-height: 1.05;
   color: var(--primary-ink); font-weight: var(--font-heading-weight, 600); letter-spacing: var(--tracking-display, -0.02em); margin-bottom: 6px; }
 
-:where(.report) h2 { font-family: var(--font-display); font-weight: var(--font-heading-weight, 600); font-size: clamp(1.6rem, 3.4vw, 2.15rem);
-  line-height: 1.12; letter-spacing: -.022em; margin: 0 0 16px; scroll-margin-top: 24px; text-wrap: balance; }
+:where(.report) h2 { font-family: var(--font-display); font-weight: var(--report-heading-weight, var(--font-heading-weight, 600));
+  font-size: var(--report-heading-size, clamp(1.6rem, 3.4vw, 2.15rem)); line-height: 1.12; letter-spacing: var(--report-heading-tracking, -.022em); margin: 0 0 16px; scroll-margin-top: 24px; text-wrap: balance; }
 :where(.report) h3 { font-family: var(--font-display); font-weight: var(--font-heading-weight, 600); font-size: var(--text-lg);
   letter-spacing: -.01em; margin: 36px 0 10px; scroll-margin-top: 24px; }
 :where(.report) section > .lede { font-size: var(--text-lg); line-height: 1.55; }
@@ -294,7 +299,7 @@ body { margin: 0; background: var(--background); color: var(--foreground); font-
   border: 1px solid color-mix(in oklch, var(--surface-inverse-foreground) 18%, var(--surface-inverse));
   border-radius: var(--radius-xl); padding: clamp(22px, 4vw, 36px); margin-top: clamp(3rem, 7vw, 5rem); break-inside: avoid; }
 :where(.report) .ask :is(h2, .kicker, p, a) { color: inherit; }
-:where(.report) .ask > .kicker:first-child { color: inherit; opacity: .8; }
+:where(.report) .ask > .kicker:first-child { color: inherit; opacity: .8; border-top-color: currentColor; }
 :where(.report) .ask ol { counter-reset: ask; list-style: none; padding: 0; margin: 18px 0 0; }
 :where(.report) .ask ol > li { counter-increment: ask; display: grid; grid-template-columns: 2.4rem 1fr; align-items: baseline; margin: 0;
   padding: 12px 0; border-top: 1px solid color-mix(in oklch, var(--surface-inverse-foreground) 22%, var(--surface-inverse)); }

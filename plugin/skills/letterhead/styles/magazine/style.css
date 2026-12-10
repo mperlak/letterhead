@@ -1,0 +1,187 @@
+/* styles/magazine/style.css: the product-magazine layout on the shared markup
+ * (reference/markup.md). A cover head (brand and kicker on a top bar, a
+ * giant tight title), numbered tracked kickers over sentence headlines, the
+ * hot word (an <em> in h1 or h2), every second section on a full-width sand
+ * band, key figures in the signal color under one short bar. Colors and
+ * fonts come from tokens only. The text accent reads --tint-ink, which
+ * clears 4.5:1 on the paper and on the band in every theme. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--background); color: var(--foreground);
+  font-family: var(--font-sans); font-size: var(--text-base); line-height: var(--leading-normal); -webkit-font-smoothing: antialiased; }
+:where(.doc) { display: block; max-width: calc(var(--measure) + 14rem); margin: 0 auto; padding: 1.25rem 1.5rem 4rem;
+  overflow-wrap: break-word; counter-reset: mag-sec; }
+:where(.doc) a { color: inherit; text-decoration-color: var(--primary); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+:where(.doc) :is(p, li, dd) :is(a, code) { overflow-wrap: anywhere; }
+:where(.doc) p, :where(.doc) ul, :where(.doc) ol { margin: 0.75rem 0; }
+:where(.doc) section > :is(p, ul, ol):not([class]) { max-width: var(--measure); }
+:where(.doc) .kicker, :where(.doc) .label, :where(.doc) dt, :where(.doc) th, :where(.doc) .state, :where(.doc) .when, :where(.doc) .from, :where(.doc) .who {
+  font-family: var(--font-label, var(--font-sans)); }
+:where(.doc) .kicker, :where(.doc) .label { margin: 0; font-size: var(--text-xs); font-weight: 600; letter-spacing: var(--tracking-label, 0.18em);
+  text-transform: uppercase; color: var(--foreground); }
+
+/* The cover head: brand left, kicker right on a top bar, then the title */
+:where(.doc) .doc-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 1.5rem;
+  margin: 0 0 2.5rem; }
+:where(.doc) .doc-head > * { grid-column: 1 / -1; }
+:where(.doc) .doc-head > .brand-mark { grid-column: 1; margin: 0.25rem 0 0.9rem; }
+:where(.doc) .doc-head > .brand-mark + .kicker { grid-column: 2; justify-self: end; text-align: right; margin: 0.25rem 0 0.9rem; }
+:where(.doc) .doc-head > .kicker:first-child { margin: 0.25rem 0 0.9rem; }
+:where(.doc) h1 { font-family: var(--font-display); font-weight: var(--font-heading-weight, 800);
+  font-size: clamp(2.5rem, 6.5vw, 4rem); line-height: 0.98; letter-spacing: var(--tracking-display, -0.035em);
+  margin: 0; padding: 2.25rem 0 0; border-top: 1px solid var(--foreground); max-width: 16ch; text-wrap: balance; }
+:where(.doc) .lede { font-size: var(--text-lg); line-height: 1.45; color: var(--muted-foreground); max-width: 36rem; margin: 1.1rem 0 1.75rem; text-wrap: pretty; }
+:where(.doc) .doc-head:has(> :is(figure, img)) h1 { font-size: clamp(2.75rem, 8.5vw, 5.75rem); }
+:where(.doc) .doc-head .meta { display: flex; flex-wrap: wrap; margin: 1.5rem 0 0; border-top: 1px solid var(--border); }
+:where(.doc) .doc-head .meta > div { flex: 1 1 9rem; padding: 0.6rem 1.25rem 0 0; }
+:where(.doc) .meta dt { font-size: var(--text-xs); font-weight: 600; letter-spacing: var(--tracking-label, 0.18em); text-transform: uppercase;
+  color: var(--muted-foreground); }
+:where(.doc) .meta dd { margin: 0.15rem 0 0; font-size: var(--text-sm); font-weight: 600; }
+
+/* The hot word: one <em> in a headline, in the signal color, never italic */
+:where(.doc) :is(h1, h2) em { font-style: normal; color: var(--tint-ink); }
+
+/* Contents: a ruled index with two-digit numbers */
+:where(.doc) .contents { margin: 0 0 2.5rem; }
+:where(.doc) .contents ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0 1.5rem;
+  margin: 0; padding: 0; list-style: none; counter-reset: idx; }
+:where(.doc) .contents li { counter-increment: idx; display: flex; gap: 0.75rem; align-items: baseline;
+  padding: 0.55rem 0; border-top: 1px solid var(--foreground); font-weight: 600; line-height: 1.3; }
+:where(.doc) .contents li::before { content: counter(idx, decimal-leading-zero); font-family: var(--font-label, var(--font-sans));
+  font-size: var(--text-xs); letter-spacing: 0.12em; color: var(--muted-foreground); }
+:where(.doc) .contents a { text-decoration: none; }
+
+/* The single bar: the takeaway opens under one short signal-colored rule */
+:where(.doc) .summary { margin: 0 0 2.5rem; padding: 0; max-width: 46rem; }
+:where(.doc) .summary::before { content: ""; display: block; width: 3.5rem; height: 5px; background: var(--primary); margin-bottom: 0.9rem;
+  print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+:where(.doc) .summary > p:not(.label), :where(.doc) .summary li { font-family: var(--font-display); font-size: var(--text-xl);
+  font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; }
+
+/* Sections: numbered kickers, sentence headlines, every second one on a band */
+:where(.doc) section { padding: calc(var(--space-section) * 0.55) 0; }
+:where(.doc section:has(> .kicker:first-child)) { counter-increment: mag-sec; }
+/* Bands only in a long piece: every second section that opens with a
+   kicker, and only when four or more do. The second one gets its band
+   when at least two more follow it, the fourth and later always. A short
+   or dense document stays on plain paper. */
+:where(.doc > section:nth-child(even of section:has(> .kicker:first-child)):is(:nth-child(n+4 of section:has(> .kicker:first-child)), :nth-last-child(n+3 of section:has(> .kicker:first-child)))) {
+  background: var(--tint); box-shadow: 0 0 0 100vmax var(--tint); clip-path: inset(0 -100vmax);
+  print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+:where(.doc) section > .kicker:first-child { display: flex; gap: 1.1em; padding-top: 0.8rem; margin-bottom: 1.1rem;
+  border-top: 1px solid var(--foreground); }
+:where(.doc) section > .kicker:first-child::before { content: counter(mag-sec, decimal-leading-zero); }
+:where(.doc) h2 { font-family: var(--font-display); font-weight: var(--font-heading-weight, 800); font-size: clamp(2rem, 5.2vw, 3.5rem);
+  line-height: 1; letter-spacing: var(--tracking-display, -0.035em); margin: 0 0 0.9rem; max-width: 20ch; text-wrap: balance; }
+/* A section without a kicker is a working part (TL;DR, Done, Sources):
+   a plain heading, not the display headline */
+:where(.doc section:not(:has(> .kicker:first-child))) > h2 { font-size: 1.75rem; line-height: 1.15; letter-spacing: -0.02em; max-width: none; }
+:where(.doc) section > .lede { font-size: var(--text-lg); margin: 0 0 1.25rem; }
+:where(.doc) h3 { font-family: var(--font-display); font-weight: 700; font-size: var(--text-lg); line-height: 1.2;
+  letter-spacing: -0.01em; margin: 1.75rem 0 0.4rem; }
+:where(.doc) p.dropcap::first-letter { float: left; font-family: var(--font-display); font-weight: 800;
+  font-size: 3.4em; line-height: 0.8; padding: 0.06em 0.1em 0 0; }
+
+/* Pieces */
+:where(.doc) .figure { margin: 1.5rem 0; max-width: 34rem; font-size: var(--text-sm); color: var(--muted-foreground); }
+:where(.doc) .figure strong { display: block; font-family: var(--font-display); font-weight: 800; font-size: clamp(3rem, 9vw, 5rem);
+  line-height: 0.95; letter-spacing: -0.04em; color: var(--tint-ink); margin-bottom: 0.35rem; }
+:where(.doc) .verdict { font-family: var(--font-display); font-weight: 700; font-size: var(--text-xl); line-height: 1.2;
+  letter-spacing: -0.015em; max-width: 30ch; margin: 1.5rem 0; }
+:where(.doc) .callout, :where(.doc) .price, :where(.doc) .letter { border-top: 1px solid var(--foreground); padding: 0.8rem 0 0.4rem; margin: 1.5rem 0;
+  max-width: var(--measure); }
+:where(.doc) .callout .label, :where(.doc) .price .label { margin-bottom: 0.4rem; }
+:where(.doc) .callout.warn { border-top: 3px solid var(--status-blocked); }
+:where(.doc) .callout.warn .label { color: var(--status-blocked); }
+:where(.doc) .letter { font-size: var(--text-lg); }
+:where(.doc) .from { font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted-foreground); }
+:where(.doc) .doc-close .from { font-family: var(--font-sans); font-size: var(--text-sm); font-weight: 400; letter-spacing: normal; text-transform: none; }
+:where(.doc) .status { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0 1.25rem; margin: 0 0 1.5rem; }
+:where(.doc) .status > div { padding: 0.6rem 0 0.4rem; border-top: 1px solid var(--foreground); }
+:where(.doc) .status dt { font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-foreground); }
+:where(.doc) .status dd { margin: 0.2rem 0 0; font-family: var(--font-display); font-weight: 700; }
+:where(.doc) .state { font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
+:where(.doc) .state.ok { color: var(--status-ok); }
+:where(.doc) .state.ok::before { content: "✓ "; }
+:where(.doc) .state.warn { color: var(--status-warn); }
+:where(.doc) .state.warn::before { content: "! "; }
+:where(.doc) .state.blocked { color: var(--status-blocked); }
+:where(.doc) .state.blocked::before { content: "■ "; }
+:where(.doc) .state.neutral { color: var(--status-neutral); }
+:where(.doc) .states { list-style: none; padding: 0; max-width: var(--measure); }
+:where(.doc) .states > li { display: flex; align-items: baseline; gap: 1rem; padding: 0.55rem 0; border-top: 1px solid var(--border); }
+:where(.doc) .states > li > .state { flex: none; min-width: 6.5rem; }
+:where(.doc) .states > li > div { flex: 1; min-width: 0; }
+:where(.doc) .table-wrap { overflow-x: auto; margin: 1.25rem 0; }
+:where(.doc) table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); border-top: 1px solid var(--foreground); }
+:where(.doc) th { text-align: left; font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted-foreground); padding: 0.6rem 0.75rem 0.5rem 0; border-bottom: 1px solid var(--border); }
+:where(.doc) td { padding: 0.6rem 0.75rem 0.6rem 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+:where(.doc) .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Numbered rows: steps and recommendations as reasons separated by rules */
+:where(.doc) .steps, :where(.doc) .recs { list-style: none; padding: 0; counter-reset: n; max-width: 46rem; }
+:where(.doc) .steps li, :where(.doc) .recs li { counter-increment: n; display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 0 1.25rem;
+  padding: 0.75rem 0; border-top: 1px solid var(--foreground); }
+:where(.doc) :is(.steps, .recs) li > :not(.when) { grid-column: 2; min-width: 0; }
+:where(.doc) .steps li:not(:has(.when))::before { content: counter(n, decimal-leading-zero); }
+:where(.doc) .recs li::before { content: "R" counter(n); }
+:where(.doc) .steps li:not(:has(.when))::before, :where(.doc) .recs li::before { font-family: var(--font-display); font-weight: 800;
+  font-size: 1.5rem; line-height: 1.1; letter-spacing: -0.02em; }
+:where(.doc) .steps [aria-current="step"] > div { font-weight: 700; }
+:where(.doc) .steps [aria-current="step"]::before, :where(.doc) .steps [aria-current="step"] .when { color: var(--tint-ink); }
+:where(.doc) .when { font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; padding-top: 0.25rem; }
+:where(.doc) .recs .from { display: block; margin-top: 0.2rem; }
+:where(.doc) .price dl { margin: 0; }
+:where(.doc) .price dl > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.45rem 0; border-bottom: 1px solid var(--border); }
+:where(.doc) .price dt { font-family: var(--font-sans); }
+:where(.doc) .price dd { margin: 0; font-variant-numeric: tabular-nums; }
+:where(.doc) .price .total { font-family: var(--font-display); font-weight: 800; font-size: var(--text-xl); border-bottom: 0; }
+:where(.doc) .price .total dt { font-family: var(--font-display); }
+:where(.doc) section.ask { background: var(--surface-inverse); color: var(--surface-inverse-foreground); box-shadow: 0 0 0 100vmax var(--surface-inverse);
+  clip-path: inset(0 -100vmax); margin-top: 2rem; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+:where(.doc) .ask > .kicker:first-child { border-top-color: var(--surface-inverse-foreground); color: var(--surface-inverse-foreground); }
+:where(.doc) .ask a { color: var(--surface-inverse-foreground); }
+:where(.doc) .doc-close { margin-top: 3rem; padding-top: 0.9rem; border-top: 1px solid var(--foreground); font-size: var(--text-sm); }
+:where(.doc) .doc-close .label { margin-bottom: 0.35rem; }
+:where(.doc) code { font-family: var(--font-mono); font-size: 0.86em; background: var(--muted); padding: 0.05em 0.3em; border-radius: var(--radius-sm); }
+:where(.doc) pre { font-family: var(--font-mono); font-size: var(--text-sm); background: var(--muted); border-top: 1px solid var(--foreground);
+  padding: 0.9rem 1rem; overflow-x: auto; line-height: 1.5; }
+:where(.doc) pre code { background: none; padding: 0; }
+:where(.doc) img { max-width: 100%; height: auto; }
+
+/* Checks: hairline rows, ink squares, owners as tracked labels. Boxes print
+   as empty squares; a done item prints its check. */
+:where(.doc) .checks { list-style: none; padding: 0; max-width: 46rem; }
+:where(.doc) .checks > li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.15rem 0.9rem;
+  align-items: start; padding: 0.6rem 0; border-top: 1px solid var(--border); break-inside: avoid; }
+:where(.doc) .checks > li > .tick { grid-column: 1; position: relative; display: block; box-sizing: border-box; margin-top: 0.2em;
+  width: 1em; height: 1em; border: 1.5px solid var(--foreground); border-radius: var(--radius-sm); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+:where(.doc) .checks > li.done > .tick { background: var(--foreground); }
+:where(.doc) .checks > li.done > .tick::after { content: ""; position: absolute; left: 32%; top: 10%; width: 30%; height: 56%;
+  border: solid var(--background); border-width: 0 0.14em 0.14em 0; transform: rotate(45deg); }
+:where(.doc) .checks > li > div { grid-column: 2; min-width: 0; }
+:where(.doc) .checks > li > .who { grid-column: 3; text-align: right; white-space: nowrap; font-size: var(--text-xs); font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted-foreground); }
+:where(.doc) .write-in { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin: 1.5rem 0; padding-top: 0.8rem; border-top: 1px solid var(--foreground); break-inside: avoid; }
+:where(.doc) .write-in > p { flex: 1 1 14rem; display: flex; align-items: baseline; gap: 0.5rem; margin: 0; }
+:where(.doc) .line { display: inline-block; flex: 1 1 6rem; min-width: 6rem; height: 1.3em; vertical-align: bottom; border-bottom: 1px solid var(--foreground); }
+
+@media (max-width: 640px) {
+  :where(.doc) { padding: 0.75rem 1.1rem 3rem; }
+  :where(.doc) h1 { font-size: 2.6rem; padding-top: 1.5rem; }
+  :where(.doc section:has(> .kicker:first-child)) > h2 { font-size: 2.1rem; }
+  :where(.doc) .lede { font-size: var(--text-base); }
+  :where(.doc) .doc-head .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+  :where(.doc) .doc-head .meta > div { padding-right: 0; }
+  :where(.doc) .steps li, :where(.doc) .recs li { grid-template-columns: 3.5rem minmax(0, 1fr); gap: 0 0.9rem; }
+  :where(.doc) .checks > li { grid-template-columns: auto minmax(0, 1fr); }
+  :where(.doc) .checks > li > .who { grid-column: 2; text-align: left; white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) { :where(.doc) * { transition: none; animation: none; } }
+@media print {
+  :where(.doc) { max-width: none; padding: 0; }
+  :where(.doc) section { break-inside: avoid-page; }
+  :where(.doc) .checks > li.done > .tick { background: none; }
+  :where(.doc) .checks > li.done > .tick::after { border-color: var(--foreground); }
+}

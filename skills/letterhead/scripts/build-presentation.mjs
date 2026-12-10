@@ -42,7 +42,7 @@
 //   1 — usage error or unreadable input
 //   2 — written, but check-document found errors
 
-import { readFileSync, writeFileSync, existsSync, statSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, statSync, rmSync, readdirSync } from 'node:fs';
 import { join, resolve, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -208,7 +208,10 @@ function resolveStyle(style, meta) {
     return { name: basename(dirname(p)), path: p };
   }
   const p = join(SKILL, 'styles', pick, 'tokens.css');
-  if (!existsSync(p)) fail(`unknown style "${pick}" (no ${p})`);
+  if (!existsSync(p)) {
+    const known = readdirSync(join(SKILL, 'styles')).filter((s) => existsSync(join(SKILL, 'styles', s, 'tokens.css'))).sort();
+    fail(`unknown style "${pick}"${style ? '' : ' (the profile\'s base style)'}; pick one of: ${known.join(', ')}`);
+  }
   return { name: pick, path: p };
 }
 

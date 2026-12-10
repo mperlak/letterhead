@@ -10,7 +10,7 @@
 // Exit codes: 0 all assertions passed, 1 an assertion failed.
 
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, readFileSync, readdirSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, readFileSync, readdirSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -37,7 +37,8 @@ function check(label, cond, detail) {
 
 console.log('shipped styles');
 const styles = readdirSync(STYLES).filter((s) => !s.startsWith('.')).sort();
-check('nine styles found', styles.length === 9, styles.join(', '));
+const incomplete = styles.filter((s) => !['DESIGN.md', 'tokens.css', 'style.css'].every((f) => existsSync(join(STYLES, s, f))));
+check(`${styles.length} styles found, each with DESIGN.md, tokens.css and style.css`, styles.length > 0 && incomplete.length === 0, incomplete.join(', '));
 for (const s of styles) {
   const r = run([join(STYLES, s, 'tokens.css')]);
   check(`${s} → exit 0, no findings`, r.status === 0 && /0 error, 0 warning/.test(r.out), r.out);

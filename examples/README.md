@@ -55,10 +55,11 @@ the notes and the exact prompt for each are in `notes/<same-name>.md`.
 | `audit--kestrel.html` | audit | engineering (the profile's base; the prompt names none) | Kestrel to Gemeente Westerhaven's waste operations head, her security officer and the contractor's dispatch lead: an access and integration review of the tenant before the pilot, 8 findings by severity, a remediation table with owners and dates. Added 2026-10-06, see below. |
 | `change-walkthrough--fieldwork.html` | change-walkthrough | consulting (the profile's base; the prompt names none) | Fieldwork to Arkona's customer service, warehouse and e-commerce leads: how order sync now handles out-of-stock lines after go-live, what changes for their staff, six steps to try on staging, four decisions to confirm. Added 2026-10-06, see below. |
 | `proposal--halde.html` | proposal | atelier | Studio Halde to a private couple: an apartment, scope per room, three packages in EUR, timeline |
-| `report--halde.html` | report | gazette | Studio Halde to new homeowners: what the pre-design survey of their 1932 house found |
+| `report--halde.html` | report | atelier (the profile's base; written in gazette, restyled 2026-12-10, see the sixth pass) | Studio Halde to new homeowners: what the pre-design survey of their 1932 house found |
 | `report--kestrel.html` | report (own layout) | engineering tokens | Kestrel to Gemeente Westerhaven and ReinNet: what 300 missed-bin reports show. Not an agent run: the report template's worked example (`letterhead/templates/report/example.html`) put through `apply-tokens.mjs` and `apply-template.mjs report`, see `notes/report--kestrel.md`. Added 2026-10-18. |
 | `content-kit--kestrel.html` | content-kit (own layout) | engineering tokens | Kestrel's Route API launch kit, for the person who publishes it: an article, a thread on X, a LinkedIn post and a customer email, each with its date, limit and copy button. Not an agent run: the content-kit template's worked example (`letterhead/templates/content-kit/example.html`) put through `apply-tokens.mjs`, `apply-template.mjs content-kit` and `count-copy.mjs`, see `notes/content-kit--kestrel.md`. Added 2026-10-26. |
 | `agreement--series-seed.html` | agreement (own layout) | boardroom tokens | The Series Seed Preferred Stock Investment Agreement, a CC0 form from Cooley's GitHub repository, word for word, on US Letter. Not an agent run and no fictional company: see `notes/agreement--series-seed.md`. A layout example, not legal advice. |
+| `brochure--wrenfold.html` | brochure (own layout) | magazine tokens | Wrenfold, a fictional maker of city bikes, to customers: the Strand 7 with a cover picture and key specs, the story it started from, an anatomy drawing, a numbers wall, a comparison with a typical chain bike, a customer story, questions and a test ride. English only, toggles off, drawn pictures. Not an agent run: the brochure template's worked example (`letterhead/templates/brochure/example.html`) put through `apply-tokens.mjs` and `apply-template.mjs brochure`. Proposal, added 2026-12-10. |
 | `spec--kestrel.html` | spec | engineering | Kestrel to a municipality and its contractor: missed-bin reports turned into same-day return stops |
 | `release-notes--kestrel.html` | release-notes | corporate | Kestrel to customers' fleet managers and developers: release 4.3, two breaking API changes |
 | `postmortem--kestrel.html` | postmortem | public-sector | Kestrel to municipal customers: the night the routes were not published by 05:00 |
@@ -227,6 +228,18 @@ changed (the contact address now breaks inside its cell instead of running
 past it). The hero images were rebuilt and came out unchanged. The demo
 film was rendered again because it now says 14 templates. The teaser was
 left as it is, since none of its inputs changed.
+
+### Sixth pass: gazette removed, 10 December 2026
+
+No text changed. The `gazette` style was removed from the skill (it suited
+neither internal nor marketing documents). `report--halde`, the only
+document in it, took the Halde profile's own base style instead: its style
+and token blocks were replaced with `apply-tokens.mjs` and no `--style`, so
+it is atelier now, like the Halde proposal. Its `<body>` and its own
+`<style>` are byte for byte what the run wrote, so the prompt in
+`notes/report--halde.md`, a comment in that `<style>` and the runs logs above
+still name the gazette. Its screenshots and the styles contact sheets were
+rebuilt.
 
 ### Presentation: BunnyFeelsHome
 
