@@ -88,10 +88,10 @@ status-update, specs, design-tokens, review, meeting-notes, contracts, presentat
 > Before writing any HTML it shows you the template, the sections and the
 > first phone screen, and waits for your yes. Every document has light and
 > dark themes, reads well on a phone, prints cleanly and keeps stable section
-> ids, so comments survive the next version. 15 templates: proposal, agreement, status
+> ids, so comments survive the next version. 16 templates: proposal, agreement, status
 > update, implementation plan, spec, report, audit, meeting notes, project
-> recap, release notes, checklist, content kit, postmortem, change walkthrough
-> and presentation.
+> recap, release notes, checklist, content kit, postmortem, change walkthrough,
+> presentation and brochure.
 >
 > Works in Claude (app, Cowork and Claude Code), Codex, Cursor, OpenCode and
 > any other host that reads Agent Skills. MIT licensed.
