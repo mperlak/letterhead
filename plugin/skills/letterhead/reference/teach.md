@@ -308,7 +308,7 @@ exist because the obvious reading of the evidence is often wrong.
   | `consulting` | A client, as a paid deliverable. |
   | `corporate` | Readers inside a larger company: internal reports and plans. |
   | `engineering` | Technical teams: specs, runbooks, dense tables. |
-  | `gazette` | Readers of an editorial or media brand. |
+  | `magazine` | Customers reading marketing material by choice: a product brochure, a launch overview, a lookbook. |
   | `public-sector` | Citizens and institutions; legibility first. |
   | `startup` | Customers, founders and investors of a young company. |
   | `workshop` | Participants of a session or training. |

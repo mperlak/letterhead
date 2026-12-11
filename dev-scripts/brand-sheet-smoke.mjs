@@ -228,7 +228,7 @@ console.log('hex codes in notes, the title color, the light logo panel in dark m
   check('the title\'s brand color is the primary when it reads as large text (#3B6FE0 on paper)', /h1 \.accent \{ color: var\(--primary\); \}/.test(html));
 }
 
-console.log('a style without style.css: the plain preview card, with a warning');
+console.log('a base style this skill does not ship: refused, naming the styles it has');
 {
   const dir = join(tmp, 'no-style');
   cpSync(join(FIXTURES, 'en'), dir, { recursive: true });
@@ -237,10 +237,8 @@ console.log('a style without style.css: the plain preview card, with a warning')
   meta.style = 'no-such-style';
   writeFileSync(metaPath, JSON.stringify(meta, null, 2));
   const res = runBrandSheet(dir, join(tmp, 'no-style.html'));
-  let html = '';
-  try { html = readFileSync(join(tmp, 'no-style.html'), 'utf8'); } catch {}
-  check('exits 0 and warns', res.status === 0 && /no style\.css for style "no-such-style"/.test(res.stderr || ''));
-  check('falls back to the plain card', html.includes('<div class="preview">') && !html.includes('<div class="preview-frame">'));
+  check('exits 1', res.status === 1, res.stderr);
+  check('names the style and the ones to pick from', /base style "no-such-style" is not one of this skill's styles/.test(res.stderr || '') && /one of: .*atelier/.test(res.stderr || ''), res.stderr);
 }
 
 console.log('prose in the wrong language: a warning, not an error');

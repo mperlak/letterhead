@@ -63,7 +63,7 @@ structural.
 
 ## Build (after the user's yes)
 
-The `report`, `content-kit` and `agreement` templates carry their own layout: after
+The `report`, `content-kit`, `agreement` and `brochure` templates carry their own layout: after
 `apply-tokens.mjs` in step 2, run `apply-template.mjs <slug> <file>` and
 write the markup its `template.md` names instead of the style's signature
 moves (step 6). A content kit also runs `count-copy.mjs <file>` before the
@@ -170,8 +170,8 @@ the shape gate, the brand lock and the phone and theme review still apply.
      translated.
 6. **Signature-move pass.** Read the resolved style's `DESIGN.md`
    § Signature moves (every shipped style has one; a taught brand profile may
-   too). `style.css` draws them on the shared markup: the gazette masthead
-   from `doc-head`, the consulting numbered spine from the sections, the
+   too). `style.css` draws them on the shared markup: the magazine cover
+   plate from `doc-head`, the consulting numbered spine from the sections, the
    engineering status ledger from `dl.status`. Check that the document
    carries the markup the chosen move needs, in the first viewport where it
    can land. Tokens are the paint; the signature move is the composition. A

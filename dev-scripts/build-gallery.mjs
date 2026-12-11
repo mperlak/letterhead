@@ -116,9 +116,10 @@ function shots(base) {
 const brandSlugs = dirs(join(EXAMPLES, 'brands')).filter((b) => existsSync(join(EXAMPLES, 'brands', b, 'brand-sheet.html')));
 const docFiles = dirs(join(EXAMPLES, 'documents')).filter((f) => f.endsWith('.html'));
 
-// Documents that belong to no brand: a public form shown in a style. Listed
-// by name, so a typo in a brand slug still fails below.
-const UNBRANDED = { 'series-seed': 'Public-domain form' };
+// Documents that belong to no taught brand: a public form or a template's
+// worked example, shown in a style. Listed by name, so a typo in a brand
+// slug still fails below.
+const UNBRANDED = { 'series-seed': 'Public-domain form', wrenfold: 'Wrenfold (fictional, no brand profile)' };
 
 function docTile(f) {
   const template = basename(f, '.html').split('--')[0];
