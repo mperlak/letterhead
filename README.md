@@ -356,6 +356,12 @@ not in a twenty-page spec.
 **One profile per client.** Say "for Arkona" and the document ships in
 Arkona's identity; your own brand is the default.
 
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="examples/screenshots/three-brands-dark.webp">
+  <img src="examples/screenshots/three-brands-light.webp" alt="The same weekly status update three times, with the same text: in Arkona's brand (consulting style), in Kestrel Labs' brand (engineering style) and in Fieldwork Digital's brand (startup style)" width="100%">
+</picture><br>
+<sub>The same status update in three brands. Switching the brand is one command, and the text stays the same.</sub></p>
+
 ## Sending it to a client
 
 - **As a file.** Attach the `.html` to an email. It opens in any browser,

@@ -361,6 +361,13 @@ section, a six-step check on staging, and what a yes and a no set off.
 
 Captures of the documents and brand sheets are rebuilt separately
 (`dev-scripts/screenshots.mjs`). `hero-before-after-{light,dark}.webp` come
-from `hero/build-hero.sh`. `presentation--bunnyfeelshome-wide-{light,dark}.webp`
-are 1600 px wide at 2x and 2100 px tall (a taller crop than the 4:5 thumbnails,
+from `hero/build-hero.sh`. `three-brands-{light,dark}.webp` (README, "Teach it a
+brand") is one letterhead status update for Arkona put through
+`apply-tokens.mjs` with the `arkona`, `kestrel` and `fieldwork` profiles and
+their base styles (`fieldwork` in `startup`), shot at 1200 x 1400 CSS px and
+laid side by side. The text is the same in all three. The document's own
+logo rule drew only single-color (mask) logos, so for Kestrel and Fieldwork,
+whose logos are full-color images, that rule was changed by hand to the
+image form `reference/create.md` describes.
+`presentation--bunnyfeelshome-wide-{light,dark}.webp` are 1600 px wide at 2x and 2100 px tall (a taller crop than the 4:5 thumbnails,
 so the cover and the first room's pictures show together).
