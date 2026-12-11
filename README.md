@@ -17,7 +17,7 @@ can comment on; your agent reads the comments and updates the document at
 the same link.
 
 <p align="center"><a href="https://mperlak.github.io/letterhead/video/letterhead-demo.mp4"><img src="examples/video/letterhead-teaser.webp" alt="Three cards in a loop. Show it your client's website: letterhead builds their brand book. Every document after that is on their letterhead: a status update, a go-live plan and a checklist. letterhead, a skill for Claude, Codex, Cursor and other agents." width="720"></a><br>
-<a href="https://mperlak.github.io/letterhead/video/letterhead-demo.mp4"><b>▶ Watch the 56-second demo</b></a>: learn a brand from a website, write from 15 templates, take the client's comments and update the document.<br>
+<a href="https://mperlak.github.io/letterhead/video/letterhead-demo.mp4"><b>▶ Watch the 56-second demo</b></a>: learn a brand from a website, write from a template, take the client's comments and update the document.<br>
 <sub>Recreated from a real run: the brand sheet and the status update are the unedited files in <a href="examples/">examples/</a>, the notes are shown in full; the terminal is scripted and sped up.</sub></p>
 
 **[Browse the live gallery →](https://mperlak.github.io/letterhead/)** Every example document, grouped by brand, and the 9 styles.
@@ -139,7 +139,7 @@ cover picture with key specs, an anatomy drawing with labeled parts, a
 wall of figures, a comparison, a customer story, questions, optional
 language and unit toggles).
 
-One document for each of the twelve templates, for four fictional companies, each made by the
+One document for twelve of the templates, for four fictional companies, each made by the
 skill from short notes and left unedited:
 
 <table>
@@ -277,6 +277,17 @@ exhibits and signature pages. A layout example, not legal advice.
 <a href="https://mperlak.github.io/letterhead/documents/agreement--series-seed.html"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="examples/screenshots/agreement--series-seed-dark.webp">
   <img src="examples/screenshots/agreement--series-seed-light.webp" alt="Series Seed Preferred Stock Investment Agreement · the agreement template's worked example" width="33%">
+</picture></a>
+
+The `brochure` template's worked example, in the `magazine` style: the
+Strand 7 city bike of Wrenfold, a fictional maker, with a cover picture and
+key specs, an anatomy drawing with labeled parts, a wall of figures, a
+comparison, a customer story and questions
+([`example.html`](letterhead/templates/brochure/example.html)).
+
+<a href="https://mperlak.github.io/letterhead/documents/brochure--wrenfold.html"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="examples/screenshots/brochure--wrenfold-dark.webp">
+  <img src="examples/screenshots/brochure--wrenfold-light.webp" alt="Wrenfold Strand 7 city bike brochure · the brochure template's worked example" width="33%">
 </picture></a>
 
 Every brand above was taught from its website in about a minute. The notes,
