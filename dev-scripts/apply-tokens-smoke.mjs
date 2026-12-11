@@ -196,6 +196,23 @@ console.log('template layout (apply-template.mjs report): replaces style.css, su
   check('a document without tokens is refused', node('apply-template.mjs', 'report', bare).status === 1);
 }
 
+// A document written for one kind of logo keeps its logo on a brand of the
+// other kind: the tokens paint the artwork for the profile they come from.
+console.log('logo painting follows the profile (mask artwork <-> image artwork)');
+{
+  const doc = join(TMP, 'logo.html');
+  writeFileSync(doc, docShell().replace('<h1>', '<span class="brand-mark" role="img" aria-label="Probe"></span><h1>'));
+  const node = (...a) => spawnSync(process.execPath, [join(SCRIPTS, 'apply-tokens.mjs'), ...a], { encoding: 'utf8' });
+  const logoRule = () => /\/\* ---- logo: painted for this profile's artwork ---- \*\/\n(:root \.brand-mark[^{]*\{[^}]*\})/.exec(readFileSync(doc, 'utf8'))?.[1] || '';
+  const a = node(join(ROOT, 'examples', 'brands', 'arkona'), doc);
+  check('arkona (single-color logo): painted as a mask', a.status === 0 && /\bmask: var\(--brand-logo-mask\)/.test(logoRule()), logoRule());
+  const k = node(join(ROOT, 'examples', 'brands', 'kestrel'), doc);
+  check('kestrel (full-color logo): painted as an image, mask cleared', k.status === 0 && /background: var\(--brand-logo\)/.test(logoRule()) && /\bmask: none/.test(logoRule()), logoRule());
+  check('one logo rule after two runs', (readFileSync(doc, 'utf8').match(/logo: painted for this profile/g) || []).length === 1);
+  const s = node(join(STYLES, 'startup', 'tokens.css'), doc);
+  check('a style without a brand adds no logo rule', s.status === 0 && logoRule() === '');
+}
+
 if (failures) {
   console.log(`\n${failures} assertion(s) failed.`);
   process.exit(1);

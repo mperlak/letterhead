@@ -463,6 +463,32 @@ if (mode === 'brand' && !styleSlug) {
   }
 }
 
+// The logo is painted the way this profile's artwork needs. A document draws
+// .brand-mark with the snippet for the logo it was written for
+// (reference/create.md § Logo): a mask for single-color artwork, a background
+// image otherwise. Moved to a brand whose logo is the other kind, that rule
+// paints nothing and the logo disappears. So the tokens carry the painting
+// for this profile. The selector outranks the document's own `.brand-mark`
+// and the presentation's `.brand-mark.is-mask`; it never sets the box's size
+// or place, which stay the document's.
+if (mode === 'brand' && (finalLight.has('brand-logo-mask') || finalLight.has('brand-logo'))) {
+  const paint = finalLight.has('brand-logo-mask')
+    ? [
+        'background-image: none;',
+        'background-color: var(--brand-logo-color, currentColor);',
+        '-webkit-mask: var(--brand-logo-mask) left center / contain no-repeat;',
+        'mask: var(--brand-logo-mask) left center / contain no-repeat;',
+        '-webkit-mask-origin: content-box; mask-origin: content-box;',
+      ]
+    : [
+        '-webkit-mask: none; mask: none;',
+        'background: var(--brand-logo) left center / contain no-repeat;',
+        'background-origin: content-box;',
+        'background-color: var(--brand-logo-plate, transparent);',
+      ];
+  tokenCss += `\n\n/* ---- logo: painted for this profile's artwork ---- */\n:root .brand-mark:is(.brand-mark, .is-mask) {\n${paint.map((l) => `  ${l}`).join('\n')}\n}`;
+}
+
 // A template with a layout of its own (apply-template.mjs) replaces the
 // style's style.css; the style still gives the tokens.
 const hasTemplate = /<style\b[^>]*\bdata-letterhead-template\b/i.test(html);

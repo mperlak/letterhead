@@ -154,6 +154,9 @@ the shape gate, the brand lock and the phone and theme review still apply.
      (gradients, JPGs): transparent in light mode, light in dark mode. When `:root`
      says `--brand-logo-on: dark`, the header band behind the logo is
      `var(--brand-logo-plate)`, which stays dark in both themes.
+   `apply-tokens.mjs` also writes how this profile's logo is painted into
+   the tokens block, so a document moved to a brand whose logo is the other
+   kind keeps its logo; your rule only has to size and place the box.
    Without a logo token, set the name as a text mark in the display face.
    Never redraw the logo in the document (inline SVG, text set to look like
    it): a hand-made copy drifts from the brand's artwork, and a logo that
