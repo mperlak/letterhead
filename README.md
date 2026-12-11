@@ -142,16 +142,21 @@ Nine styles, chosen by who reads the document: `boardroom`, `engineering`,
 `corporate`, `startup`, `consulting`, `public-sector`, `workshop`,
 `atelier` (a small business writing to private customers) and `magazine`
 (marketing material customers read by choice).
+
 A style is a complete look: layout, type and color. A taught brand replaces
-its colors, fonts and logo and keeps its layout. The `report` template brings
-a layout of its own (a contents rail, a margin for notes, a closing decision
-panel) and takes the colors and fonts from the brand or the style. So does
-`content-kit` (copy blocks with counters and copy buttons, one schedule, the
-decisions that gate publishing) and `agreement` (numbered clauses, signature
-blocks, annexes on new pages, page numbers in print) and `brochure` (a
-cover picture with key specs, an anatomy drawing with labeled parts, a
-wall of figures, a comparison, a customer story, questions, optional
-language and unit toggles).
+its colors, fonts and logo and keeps its layout.
+
+Four templates bring a layout of their own and take only the colors and
+fonts from the brand or the style:
+
+- `report`: a contents rail, a margin for notes, a closing decision panel.
+- `content-kit`: copy blocks with counters and copy buttons, one schedule,
+  the decisions that gate publishing.
+- `agreement`: numbered clauses, signature blocks, annexes on new pages,
+  page numbers in print.
+- `brochure`: a cover picture with key specs, an anatomy drawing with
+  labeled parts, a wall of figures, a comparison, a customer story,
+  questions, optional language and unit toggles.
 
 One document for twelve of the templates, for four fictional companies, each made by the
 skill from short notes and left unedited:
