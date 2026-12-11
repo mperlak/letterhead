@@ -2,7 +2,7 @@
 <h1>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="examples/screenshots/hero-before-after-dark.webp">
-    <img alt="letterhead. The same weekly status update twice: on the left in the generic agent-made look (purple gradients, emoji cards), on the right on the client's letterhead." src="examples/screenshots/hero-before-after-light.webp">
+    <img alt="letterhead. The same weekly status update twice, with the same text: on the left as Codex made it without the skill (a generic green header band and colored boxes), on the right put on the client's brand by letterhead (logo, fonts, colors, numbered sections). Caption: Same words. Your client's brand. Ready to send." src="examples/screenshots/hero-before-after-light.webp">
   </picture>
 </h1>
 

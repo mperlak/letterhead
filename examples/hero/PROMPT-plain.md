@@ -1,0 +1,1 @@
+Arkona is my client. Make this week's status update for them from NOTES.md as a single self-contained HTML file I can send them. Save it as status-update.html. I am not available to answer questions during this run: I approve in advance whatever plan and document shape you propose, so do not wait for my confirmation. Just go.

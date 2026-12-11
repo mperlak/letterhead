@@ -1,0 +1,19 @@
+{
+  "model": "claude-opus-5-5",
+  "cwd": "<run dir>",
+  "skillsAvailable": 25,
+  "letterheadAvailable": true,
+  "skillsInvoked": [
+    "letterhead:letterhead"
+  ],
+  "letterheadScripts": [],
+  "toolCalls": 15,
+  "turns": 17,
+  "durationSeconds": 68,
+  "costUsd": 0.800741,
+  "isError": false,
+  "filesWritten": [
+    "<run dir>/status-update-arkona.html"
+  ],
+  "finalMessage": "I've put the update on Arkona's letterhead and saved it as `status-update-arkona.html` in the project folder.\n\n**Text unchanged.** I compared the visible text of the old and new files with a script, and they match word for word. The title is the same, and so are all five sections, their order and the closing line, \"Prepared for Arkona by Fieldwork Digital\".\n\n**What changed:**\n- **Brand:** Arkona's logo sits at the top under a forest-green rule. Headings are in Fraunces and body text in Work Sans, on Arkona's warm off-white paper. The fonts are built into the file, so it looks right when opened"
+}

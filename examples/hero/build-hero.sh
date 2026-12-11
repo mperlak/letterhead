@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Screenshot before-slop.html and after.html (light and dark) and compose the README
+# Screenshot before-codex.html and after-codex.html (light and dark) and compose the README
 # hero images.
 #
-#   bash examples/hero/build-hero.sh [<before-slop.html>] [<after.html>]
+#   bash examples/hero/build-hero.sh [<before.html>] [<after.html>]
 #
 # Needs a Chromium headless shell (Playwright's cached one is found
 # automatically, or set CHROME=/path/to/chrome-headless-shell) and cwebp.
@@ -11,8 +11,8 @@ set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(cd "$HERE/../.." && pwd)"
-BEFORE="$(cd "$(dirname "${1:-$HERE/before-slop.html}")" && pwd)/$(basename "${1:-$HERE/before-slop.html}")"
-AFTER="$(cd "$(dirname "${2:-$HERE/after.html}")" && pwd)/$(basename "${2:-$HERE/after.html}")"
+BEFORE="$(cd "$(dirname "${1:-$HERE/before-codex.html}")" && pwd)/$(basename "${1:-$HERE/before-codex.html}")"
+AFTER="$(cd "$(dirname "${2:-$HERE/after-codex.html}")" && pwd)/$(basename "${2:-$HERE/after-codex.html}")"
 WORK="${WORK:-$(mktemp -d "${TMPDIR:-/tmp}/letterhead-hero.XXXXXX")}"
 DEST="${DEST:-$REPO/examples/screenshots}"
 SHOT_W="${SHOT_W:-1200}"   # CSS px of each document's first screen

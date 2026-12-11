@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arkona | Weekly project update — Week 41</title>
+<style>
+:root{color-scheme:light;--ink:#172a2b;--muted:#526563;--green:#285b4c;--pale:#eaf2ed;--line:#dce5df;--amber:#fff5df;--amber-ink:#674914}*{box-sizing:border-box}body{margin:0;background:#f3f6f3;color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.page{max-width:900px;margin:36px auto;background:#fff;box-shadow:0 12px 40px #19352a12}header{background:#173d35;color:white;padding:48px 56px 42px}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700;color:#b9d6c6}h1{font-size:clamp(30px,5vw,44px);line-height:1.12;letter-spacing:-.03em;margin:12px 0}header p{margin:0;color:#d9e9df}.content{padding:36px 56px 48px}h2{font-size:22px;line-height:1.25;margin:36px 0 14px;letter-spacing:-.02em}h2:first-child{margin-top:0}p{margin:0 0 13px}ul{padding-left:21px;margin:8px 0 0}li{margin:8px 0}strong{font-weight:700}.summary{font-size:18px;line-height:1.55}.callout{background:var(--pale);border-left:4px solid var(--green);padding:20px 24px;margin-top:28px}.callout h2{margin:0 0 10px}.callout p:last-child{margin-bottom:0}.risk{background:var(--amber);border-left:4px solid #bf8d32;padding:18px 22px;color:var(--amber-ink)}.risk ul{margin:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.milestone{border:1px solid var(--line);padding:13px 16px}.date{display:block;color:var(--green);font-weight:700;font-size:14px}.foot{border-top:1px solid var(--line);margin-top:36px;padding-top:20px;color:var(--muted);font-size:14px}@media(max-width:600px){.page{margin:0;box-shadow:none}header{padding:36px 24px}.content{padding:28px 24px 36px}.grid{grid-template-columns:1fr}}@media print{body{background:#fff}.page{margin:0;box-shadow:none;max-width:none}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}.callout,.risk{-webkit-print-color-adjust:exact;print-color-adjust:exact}h2{break-after:avoid}.milestone,.callout,.risk{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main class="page">
+<header><div class="eyebrow">Fieldwork Digital · Arkona</div><h1>Weekly project update</h1><p>Week 41 &nbsp;|&nbsp; Webshop and ERP order sync</p></header>
+<div class="content">
+<h2>At a glance</h2>
+<p class="summary">The checkout is ready for review on staging, all 412 products have been imported, and the staging order sync processed 1,279 of 1,284 test orders successfully. The remaining sync failures share one identified cause, with a fix ready for retesting.</p>
+<div class="callout"><h2>Decision needed by Friday 9 October</h2><p><strong>Karin and finance:</strong> please confirm whether ERP prices can be frozen during the 27 October–2 November cutover window.</p><p><strong>Our recommendation: freeze prices.</strong> This gives us a clean cutover without manual reconciliation. If prices cannot be frozen, we estimate 1–2 days of our time to reconcile changes after go-live, plus checking by Arkona.</p></div>
+<h2>Progress this week</h2>
+<ul>
+<li><strong>Checkout:</strong> The redesign is live on staging. Karin and two team members reviewed it and logged six small fixes; five are complete.</li>
+<li><strong>Products:</strong> All 412 SKUs are in the new shop. Package dimensions are still missing for 37 products, so freight calculation falls back to a flat rate for those items.</li>
+<li><strong>ERP orders:</strong> In the Tuesday–Thursday staging test, 1,279 of 1,284 orders reached the ERP successfully. All five failures were caused by an unmapped VAT code for Norway deliveries. A fix has been written and is due for retesting on Monday 5 October.</li>
+<li><strong>Trade pricing:</strong> Three of four price tiers have been imported.</li>
+</ul>
+<h2>In progress and risks</h2>
+<div class="risk"><ul>
+<li><strong>Product dimensions:</strong> If the 37 missing sets of dimensions are not supplied by 19 October, those products will go live with flat-rate freight. For large tables, that can cost Arkona more than the customer pays.</li>
+<li><strong>Payment webhooks:</strong> The provider’s sandbox is unreliable and a support ticket has been open since 29 September. If it is not fixed by 13 October, we plan to test against the live environment using small real orders.</li>
+</ul></div>
+<ul>
+<li><strong>Final trade price tier:</strong> The project/contract pricing spreadsheet is awaited from Arkona finance; it was promised last Friday and is needed by Wednesday 7 October.</li>
+<li><strong>Stock sync:</strong> Stock updates run every 15 minutes on staging. We are checking the ERP API rate limits to see whether we can use the desired five-minute interval at go-live.</li>
+<li><strong>Budget:</strong> 62% of project hours have been used against approximately 55% of the timeline. We are monitoring this.</li>
+</ul>
+<h2>Upcoming dates</h2>
+<div class="grid">
+<div class="milestone"><span class="date">Mon 5 Oct</span>Retest ERP order sync</div>
+<div class="milestone"><span class="date">Wed 7 Oct</span>Final trade price tier needed</div>
+<div class="milestone"><span class="date">Fri 9 Oct</span>Confirm cutover price freeze</div>
+<div class="milestone"><span class="date">13 Oct</span>Payment sandbox fallback decision</div>
+<div class="milestone"><span class="date">19 Oct</span>Content freeze and product dimensions needed</div>
+<div class="milestone"><span class="date">27 Oct – 2 Nov</span>Cutover window; go-live Monday 2 Nov</div>
+</div>
+<div class="foot">Prepared for Arkona by Fieldwork Digital</div>
+</div></main>
+</body>
+</html>

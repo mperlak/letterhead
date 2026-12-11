@@ -1,31 +1,35 @@
 # README hero: before / after
 
 The image at the top of the repo README
-(`examples/screenshots/hero-before-after-{light,dark}.webp`) puts two
-documents built from the same `NOTES.md` side by side:
+(`examples/screenshots/hero-before-after-{light,dark}.webp`) shows one
+document twice, with the same text. Both sides are real runs, and neither
+file is edited by hand.
 
-- **Left, `before-slop.html`: an illustration, not a model run.** A
-  hand-written stand-in for the generic agent-made status update (Inter,
-  purple-to-blue gradients, gradient text, emoji icon tiles, the three-card
-  grid, a "Generated with AI" footer), with no brand. The image labels it
-  "The usual agent-made update" and claims nothing about a specific model.
-- **Right, `after.html`: a real run** of Claude with letterhead, unedited
-  (the second run, from the corrected notes; see Run log). Since the style
-  layer landed it is replaced by the status update of the regeneration run
-  described in `../README.md` (same notes, the already taught `arkona`
-  profile placed beforehand, the one-turn prompt in
-  `../notes/status-update--arkona.md`); the Run log below records the
-  earlier run that taught the brand and wrote the document in one turn.
+- **Left, `before-codex.html`: Codex without the skill.** Codex CLI 0.173,
+  model `gpt-6.1-terra` (default reasoning), in a clean home with no
+  `AGENTS.md`, skills or plugins, given `NOTES.md` and `PROMPT-plain.md`.
+  50 s, 6,972 tokens. The image labels it "Codex, no skill". It has no dark
+  theme, so the dark hero shows it light.
+- **Right, `after-codex.html`: letterhead on that file.** Claude Code with
+  this repo as a plugin (`claude-opus-5-5`), the `arkona` profile placed in
+  `.letterhead/brands/` beforehand, prompt `PROMPT-restyle.md`: put it on
+  Arkona's letterhead and keep the text exactly as it is. 68 s, $0.80,
+  summary in `runs/restyle-summary.json`. A sentence-by-sentence comparison
+  of the visible text finds no change; `check-document.mjs`: 0 errors,
+  0 warnings, 1 info.
 
-Why the left side is an illustration: the honest run without the skill
-(`before-run.html`, below) was given the client's site and asked for "their
-brand", and the model copied the brand well. That pair shows what letterhead
-adds (dark theme, stable ids, a reusable brand profile, a clean
-`check-document`), but not in a still image, so it is kept here as a record
-and not used as the hero.
+Why this pair (11 December 2026). The earlier hero put a hand-made
+illustration of a generic agent document (purple gradients, emoji tiles)
+next to a real letterhead run. It was removed: it was not a model run, and
+independent runs write different text, so the two sides did not read as the
+same document. Four plain runs from `PROMPT-plain.md` were compared (Claude
+Opus, Claude Haiku, Codex `gpt-6.2-sol`, Codex `gpt-6.1-terra`); terra has
+the most generic look, so it is the left side. The text is kept on purpose,
+so the order of sections is Codex's, not the status-update template's.
 
 Rebuild the hero with `bash examples/hero/build-hero.sh` (defaults to
-`before-slop.html` and `after.html`).
+`before-codex.html` and `after-codex.html`; labels and caption are in
+`compose.html`).
 
 ## The model runs (record)
 
