@@ -44,6 +44,7 @@ export async function launchBrowser() {
     '--remote-debugging-port=0', '--disable-gpu', '--hide-scrollbars', '--no-first-run',
     '--allow-file-access-from-files', `--user-data-dir=${userDir}`, 'about:blank',
   ], { stdio: ['ignore', 'ignore', 'pipe'] });
+  const exited = new Promise((resolve) => proc.once('exit', resolve));
 
   const wsUrl = await new Promise((resolve, reject) => {
     let buf = '';
@@ -131,10 +132,17 @@ export async function launchBrowser() {
     }
   }
 
+  // Chrome writes to its profile while it shuts down: wait for the exit
+  // before removing the folder, or rmSync fails with ENOTEMPTY.
   async function close() {
     try { ws.close(); } catch {}
-    proc.kill();
-    rmWorkDir(userDir);
+    if (proc.exitCode === null && proc.signalCode === null) {
+      proc.kill();
+      let timer;
+      await Promise.race([exited, new Promise((resolve) => { timer = setTimeout(resolve, 5000); })]);
+      clearTimeout(timer);
+    }
+    try { rmSync(userDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch {}
   }
   return { shoot, evaluate, send, close };
 }

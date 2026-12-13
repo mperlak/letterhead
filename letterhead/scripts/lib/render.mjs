@@ -62,6 +62,7 @@ async function launch(exe) {
   const userDir = mkdtempSync(join(process.env.TMPDIR || tmpdir(), 'letterhead-render-'));
   const proc = spawn(exe, ['--headless', '--remote-debugging-port=0', '--disable-gpu', '--hide-scrollbars', '--no-first-run',
     '--no-default-browser-check', `--user-data-dir=${userDir}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  const exited = new Promise((resolve) => proc.once('exit', resolve));
   const wsUrl = await new Promise((resolve, reject) => {
     let buf = '';
     const timer = setTimeout(() => reject(new Error('the browser did not start within 20 s')), 20000);
@@ -90,10 +91,18 @@ async function launch(exe) {
     pending.set(mid, { resolve, reject });
     ws.send(JSON.stringify({ id: mid, method, params, ...(sessionId ? { sessionId } : {}) }));
   });
-  const close = () => {
+  // Chrome writes to its profile while it shuts down: removing the folder
+  // right after kill() fails with ENOTEMPTY. Wait for the exit first, and
+  // never let the cleanup stop the check (a leftover temp folder is harmless).
+  const close = async () => {
     try { ws.close(); } catch {}
-    proc.kill();
-    rmSync(userDir, { recursive: true, force: true });
+    if (proc.exitCode === null && proc.signalCode === null) {
+      proc.kill();
+      let timer;
+      await Promise.race([exited, new Promise((resolve) => { timer = setTimeout(resolve, 5000); })]);
+      clearTimeout(timer);
+    }
+    try { rmSync(userDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch {}
   };
   return { send, listeners, close };
 }
@@ -236,7 +245,7 @@ export async function renderChecks(file, staticText) {
   } catch (e) {
     add('info', 'render/unavailable', `rendering stopped: ${e.message}`);
   } finally {
-    close();
+    await close();
   }
   if (errors.size) add('warning', 'render/console-error', `The page reports ${errors.size} error(s): ${[...errors].slice(0, 3).join(' | ')}.`);
   return out;
