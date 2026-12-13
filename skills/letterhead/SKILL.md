@@ -1,6 +1,6 @@
 ---
 name: letterhead
-version: 0.7.0
+version: 0.7.1
 license: MIT
 user-invocable: true
 argument-hint: "[teach | polish | publish] [<topic-or-path>]"
